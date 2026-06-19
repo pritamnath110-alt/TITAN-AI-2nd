@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TITAN AI | The Autonomous Intelligence OS</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        titan: {
+                            bg1: '#05070D',
+                            bg2: '#0A0F1A',
+                            primary: '#00E5FF',
+                            accent: '#00FFC6',
+                            secondary: '#4F46E5',
+                            light: '#f3f4f6',
+                            card: 'rgba(255, 255, 255, 0.05)',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Orbitron', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-glow': 'pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'slide-in': 'slideIn 0.3s ease-out forwards',
+                    },
+                    keyframes: {
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 1, boxShadow: '0 0 15px rgba(0, 229, 255, 0.5)' },
+                            '50%': { opacity: .7, boxShadow: '0 0 5px rgba(0, 229, 255, 0.2)' },
+                        },
+                        slideIn: {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <style>
+        /* Base / Cyberpunk Glassmorphism Styles */
+        body {
+            -webkit-tap-highlight-color: transparent;
+            scrollbar-width: thin;
+            scrollbar-color: #00E5FF #05070D;
+        }
+        
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #00E5FF50; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00E5FF; }
+
+        .glass-panel {
+            background: rgba(10, 15, 26, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 229, 255, 0.15);
+        }
+
+        .neon-text {
+            text-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
+        }
+
+        .neon-border {
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.3), inset 0 0 10px rgba(0, 229, 255, 0.1);
+        }
+
+        /* Markdown Prose Adjustments */
+        .prose pre {
+            background: #05070D !important;
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        .prose code { color: #00FFC6; font-family: monospace; }
+        .prose p { margin-bottom: 0.75rem; line-height: 1.6; }
+        .prose strong { color: #00E5FF; }
+        .prose a { color: #4F46E5; text-decoration: underline; }
+        .prose ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1rem; }
+        .prose ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1rem; }
+
+        .typing-cursor::after {
+            content: '▋';
+            animation: blink 1s step-start infinite;
+            color: #00E5FF;
+            margin-left: 2px;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+        
+        /* Transition utility for light/dark mode */
+        * { transition: background-color 0.3s ease, border-color 0.3s ease; }
+    </style>
+</head>
+<body class="bg-titan-light dark:bg-titan-bg1 text-gray-800 dark:text-gray-200 transition-colors duration-300 antialiased selection:bg-titan-primary selection:text-titan-bg1 relative">
+
+    <div id="loading" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-titan-bg1 text-titan-primary font-display tracking-widest transition-opacity duration-500">
+        <div class="relative flex items-center justify-center mb-6">
+            <div class="absolute inset-0 rounded-full border-t-2 border-titan-primary animate-spin h-20 w-20"></div>
+            <div class="absolute inset-2 rounded-full border-r-2 border-titan-accent animate-spin h-16 w-16" style="animation-direction: reverse; animation-duration: 1.5s;"></div>
+            <i class="fa-solid fa-microchip text-2xl animate-pulse"></i>
+        </div>
+        <h1 class="text-3xl font-black neon-text">TITAN<span class="text-white">OS</span></h1>
+        <p class="text-sm mt-2 text-titan-accent uppercase tracking-[0.3em] opacity-80">Initializing Neural Core...</p>
+    </div>
+
+    <div id="app" class="flex flex-col md:flex-row min-h-[100dvh] w-full relative hidden opacity-0 transition-opacity duration-500">
+        
+        <div id="mobile-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-30 hidden md:hidden"></div>
+
+        <aside id="sidebar" class="fixed md:static inset-y-0 left-0 z-40 w-72 transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col glass-panel border-r dark:border-white/10 border-gray-300 bg-white/80 dark:bg-titan-bg2/90">
+            <div class="p-5 flex items-center justify-between border-b dark:border-white/10 border-gray-300">
+                <div class="flex items-center gap-3 font-display">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-titan-primary to-titan-secondary flex items-center justify-center shadow-lg shadow-titan-primary/30">
+                        <i class="fa-solid fa-brain text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold dark:text-white text-gray-900 leading-tight">TITAN <span class="text-titan-primary">AI</span></h2>
+                        <p class="text-[0.65rem] text-titan-accent uppercase tracking-wider">Autonomous Core</p>
+                    </div>
+                </div>
+                <button id="close-sidebar-btn" class="md:hidden text-gray-500 hover:text-titan-primary p-2">
+                    <i class="fa-solid fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <div class="p-4">
+                <button id="new-chat-btn" class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-titan-primary/10 hover:bg-titan-primary/20 border border-titan-primary/50 text-titan-primary font-medium transition-all duration-200 neon-border">
+                    <i class="fa-solid fa-plus"></i> Initialize Sub-Routine
+                </button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto px-3 py-2 space-y-2" id="chat-history-container">
+                </div>
+
+            <div class="p-4 border-t dark:border-white/10 border-gray-300 space-y-3">
+                <button id="theme-toggle-btn" class="w-full flex items-center justify-between px-3 py-2 text-sm rounded-md hover:bg-gray-200 dark:hover:bg-white/5 transition-colors text-gray-700 dark:text-gray-300">
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-moon w-5"></i> Dark Mode</span>
+                    <div class="w-8 h-4 rounded-full bg-gray-300 dark:bg-titan-secondary relative transition-colors">
+                        <div class="absolute top-0.5 left-0.5 dark:translate-x-4 w-3 h-3 rounded-full bg-white transition-transform"></div>
+                    </div>
+                </button>
+                <button id="open-settings-btn" class="w-full flex items-center gap-2 px-3 py-2 text-sm rounded-md hover:bg-gray-200 dark:hover:bg-white/5 transition-colors text-gray-700 dark:text-gray-300">
+                    <i class="fa-solid fa-gear w-5"></i> Core Settings
+                </button>
+            </div>
+        </aside>
+
+        <main class="flex-1 flex flex-col min-w-0 bg-gray-50 dark:bg-titan-bg1 relative h-[100dvh] md:h-auto overflow-hidden">
+            
+            <header class="md:hidden flex items-center justify-between p-4 glass-panel border-b dark:border-white/10 border-gray-300 sticky top-0 z-20">
+                <button id="open-sidebar-btn" class="text-gray-800 dark:text-white p-2 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+                <h2 class="text-lg font-display font-bold dark:text-white text-gray-900 neon-text">TITAN <span class="text-titan-primary">AI</span></h2>
+                <div class="w-8"></div> </header>
+
+            <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+                <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-titan-secondary/20 rounded-full blur-[100px] mix-blend-screen"></div>
+                <div class="absolute bottom-[-10%] right-[-
